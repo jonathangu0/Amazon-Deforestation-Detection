@@ -1,0 +1,69 @@
+model,label,tp,fp,fn,tn,source_image
+Baseline,agriculture,2295,1109,177,4546,image21.png
+Baseline,blow_down,0,0,21,8106,image21.png
+Baseline,cultivation,643,1065,252,6167,image21.png
+Baseline,primary,7467,299,36,325,image21.png
+Baseline,water,1139,1103,367,5518,image21.png
+Baseline,artisinal_mine,52,61,23,7991,image21.png
+Baseline,clear,5683,681,25,1738,image21.png
+Baseline,habitation,555,781,195,6596,image21.png
+Baseline,road,1446,895,194,5592,image21.png
+Baseline,bare_ground,50,113,124,7840,image21.png
+Baseline,cloudy,406,254,12,7455,image21.png
+Baseline,haze,442,328,103,7254,image21.png
+Baseline,selective_logging,4,13,63,8047,image21.png
+Baseline,blooming,2,2,64,8059,image21.png
+Baseline,conventional_mine,0,0,13,8114,image21.png
+Baseline,partly_cloudy,1404,344,52,6327,image21.png
+Baseline,slash_burn,0,0,44,8083,image21.png
+Augmentation,agriculture,2322,1181,150,4474,image26.png
+Augmentation,blow_down,0,0,21,8106,image26.png
+Augmentation,cultivation,594,900,301,6332,image26.png
+Augmentation,primary,7479,348,24,276,image26.png
+Augmentation,water,1188,1314,318,5307,image26.png
+Augmentation,artisinal_mine,50,55,25,7997,image26.png
+Augmentation,clear,5680,674,28,1745,image26.png
+Augmentation,habitation,604,1049,146,6328,image26.png
+Augmentation,road,1499,1050,141,5437,image26.png
+Augmentation,bare_ground,46,96,128,7857,image26.png
+Augmentation,cloudy,407,278,11,7431,image26.png
+Augmentation,haze,436,321,109,7261,image26.png
+Augmentation,selective_logging,13,17,54,8043,image26.png
+Augmentation,blooming,1,2,65,8059,image26.png
+Augmentation,conventional_mine,4,3,9,8111,image26.png
+Augmentation,partly_cloudy,1387,237,69,6434,image26.png
+Augmentation,slash_burn,0,0,44,8083,image26.png
+Pretrained subset,agriculture,2298,1132,174,4523,image27.png
+Pretrained subset,blow_down,0,0,21,8106,image27.png
+Pretrained subset,cultivation,543,759,352,6473,image27.png
+Pretrained subset,primary,7466,296,37,328,image27.png
+Pretrained subset,water,1151,1123,355,5498,image27.png
+Pretrained subset,artisinal_mine,54,55,21,7997,image27.png
+Pretrained subset,clear,5659,630,49,1789,image27.png
+Pretrained subset,habitation,567,755,183,6622,image27.png
+Pretrained subset,road,1434,784,206,5703,image27.png
+Pretrained subset,bare_ground,55,126,119,7827,image27.png
+Pretrained subset,cloudy,415,334,3,7375,image27.png
+Pretrained subset,haze,435,324,110,7258,image27.png
+Pretrained subset,selective_logging,18,39,49,8021,image27.png
+Pretrained subset,blooming,3,8,63,8053,image27.png
+Pretrained subset,conventional_mine,2,0,11,8114,image27.png
+Pretrained subset,partly_cloudy,1415,346,41,6325,image27.png
+Pretrained subset,slash_burn,0,0,44,8083,image27.png
+Pretrained full,agriculture,2332,1012,144,4621,image20.png
+Pretrained full,blow_down,2,0,18,8089,image20.png
+Pretrained full,cultivation,615,745,280,6469,image20.png
+Pretrained full,primary,7477,291,26,315,image20.png
+Pretrained full,water,1246,914,234,5715,image20.png
+Pretrained full,artisinal_mine,69,26,9,8005,image20.png
+Pretrained full,clear,5637,499,40,1933,image20.png
+Pretrained full,habitation,559,543,177,6830,image20.png
+Pretrained full,road,1487,788,147,5687,image20.png
+Pretrained full,bare_ground,82,220,95,7712,image20.png
+Pretrained full,cloudy,404,241,14,7450,image20.png
+Pretrained full,haze,438,286,112,7273,image20.png
+Pretrained full,selective_logging,33,86,36,7954,image20.png
+Pretrained full,blooming,9,11,57,8032,image20.png
+Pretrained full,conventional_mine,5,4,11,8089,image20.png
+Pretrained full,partly_cloudy,1405,213,58,6433,image20.png
+Pretrained full,slash_burn,0,0,45,8064,image20.png

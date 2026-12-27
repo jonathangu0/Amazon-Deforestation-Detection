@@ -1,0 +1,52 @@
+[
+  {
+    "original_relative_path": "train_classes.csv",
+    "archived_path": "archive/train_classes.csv",
+    "sha256": "0f1a9b0c602f5244fa421c12126ef130c9ca3198780fa8a2206bbc00eae614ea"
+  },
+  {
+    "original_relative_path": "Data Science Distinction Sets.xlsx",
+    "archived_path": "archive/Data Science Distinction Sets.xlsx",
+    "sha256": "080e2028309d87fd87464858068d857875936d64cdd077125a5dd83c6f41c9df"
+  },
+  {
+    "original_relative_path": "train_v2.csv",
+    "archived_path": "archive/train_v2.csv",
+    "sha256": "fc9e60abeaa6d4c28cc162154d7583bdf570f88fe12656865e5cf2b472a07840"
+  },
+  {
+    "original_relative_path": "Deliverables/Jonathan Data Science Distinction Paper.docx",
+    "archived_path": "archive/reports/Jonathan Data Science Distinction Paper.docx",
+    "sha256": "1b5c0fbc57e761693f827ede0f80632a781aa3b27971dbdf7adadeb84f2a2728"
+  },
+  {
+    "original_relative_path": "Deliverables/Jonathan Data Science Distinction Presentation.pptx",
+    "archived_path": "archive/reports/Jonathan Data Science Distinction Presentation.pptx",
+    "sha256": "996ce316e0a6ef65834f93946589174e3f896d35f627149b2be942c400488fad"
+  },
+  {
+    "original_relative_path": "Model Python Code/barebones_fraction.ipynb",
+    "archived_path": "archive/notebooks/barebones_fraction.ipynb",
+    "sha256": "039baf440e3feb131bc14d44242261c1a8fbfaac23cd83060730fd939aad76c9"
+  },
+  {
+    "original_relative_path": "Model Python Code/Graph Generation",
+    "archived_path": "archive/notebooks/graph_generation_original.ipynb",
+    "sha256": "e7a9ce3f7d1a59f7863d77a287172ad62010e23348947d559086c09935b95033"
+  },
+  {
+    "original_relative_path": "Model Python Code/augmentations_fraction.ipynb",
+    "archived_path": "archive/notebooks/augmentations_fraction.ipynb",
+    "sha256": "f3fbd425ff75d6a73c2ce6384b136d829810df081e375fb5ed200b14398d6c3d"
+  },
+  {
+    "original_relative_path": "Model Python Code/pretrained_fraction.ipynb",
+    "archived_path": "archive/notebooks/pretrained_fraction.ipynb",
+    "sha256": "b8134fce4ca82ae32099a64d44cae1d86e0659d4349c3b369b4775eeec0e8b71"
+  },
+  {
+    "original_relative_path": "Model Python Code/pretrained_all_data.ipynb",
+    "archived_path": "archive/notebooks/pretrained_all_data.ipynb",
+    "sha256": "e3c139f5821b1db8262786b78f7c6270b549fcb3d26124edd16771ae4e317a2a"
+  }
+]

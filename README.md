@@ -1,66 +1,44 @@
-# Amazon Deforestation Detection
+# Amazon deforestation detection
 
-A satellite-image classification project that tests how pretraining, dataset size, and data augmentation change ResNet18 performance on Amazon rainforest photos.
+**Jonathan Guo · Computer vision · PyTorch**
 
-The data is from Kaggle's [Planet: Understanding the Amazon from Space](https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space) competition: **40,479** images, each 256×256 RGB. One image can have several labels at once. There are **17** labels for land use, land cover, and weather, including primary forest, agriculture, bare ground, water, and cloud cover.
-
-Built with **Python, PyTorch, torchvision, pandas, scikit-learn, and Matplotlib** for the Data Science Distinction at The Browning School. Models were trained on an NVIDIA T4 GPU.
-
-## Experiments
-
-Four training setups, all ResNet18, all trained for **10 epochs** with the Adam optimizer and a starting learning rate of **1e-4**.
-
-| Notebook | Starting weights | Training data | Image changes | Batch size |
-| --- | --- | --- | --- | ---: |
-| [`barebones_fraction.ipynb`](notebooks/barebones_fraction.ipynb) | Random | About one-third of the images | None | 128 |
-| [`pretrained_fraction.ipynb`](notebooks/pretrained_fraction.ipynb) | ImageNet | About one-third of the images | None | 64 |
-| [`pretrained_all_data.ipynb`](notebooks/pretrained_all_data.ipynb) | ImageNet | Full training set | None | 64 |
-| [`augmentations_fraction.ipynb`](notebooks/augmentations_fraction.ipynb) | Random | About one-third of the images | Flips, rotation, shift, zoom, and color changes | 128 |
-
-During training, the notebooks score with **F2**, which gives more credit for finding real labels than for avoiding false alarms. The charts use **F1**, which treats those two equally.
+Which signs of human activity can a model recognize in Amazon satellite imagery? This project compares four ResNet18 configurations on 40,479 labeled images from the [Planet Amazon dataset](https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/data). Each image can carry several of 17 labels, including agriculture, roads, mining and selective logging. The model assigns tags to individual images. Measuring forest loss over time would require additional observations.
 
 ## Results
 
-The ImageNet model trained on the full set had the best F1 of the four runs: **0.801** on primary forest, the most common label, and **0.342** on bare ground, a rare one. The other three models were close on primary forest (about 0.78) and lower on bare ground (about 0.29–0.31).
+The full-data pretrained run achieved **19.3% higher macro F1** than the baseline (0.4921 → 0.5868) and **2.75× the baseline macro F1 across six rare classes** (0.1176 → 0.3233).
 
-The full-data run and the smaller runs did not use the same validation set, so these numbers describe each run. They are not a clean test of "more data" by itself. Rare labels also show why one overall score is not enough: a model can look strong on common forest photos and still miss the uncommon ones.
+![Validation macro, micro and rare-class F1 for four ResNet18 configurations](results/overall.svg)
 
-[`analysis/plot_results.py`](analysis/plot_results.py) draws the charts from these recorded scores. The spreadsheet is [`results/distinction_sets.xlsx`](results/distinction_sets.xlsx). Making the charts again does not retrain the models.
+Macro F1 gives each label equal weight. Micro F1 pools predictions across labels, so common labels have more influence. Augmentation improved macro F1 by 5.9% relative to baseline, while micro F1 fell from 0.8305 to 0.8257.
 
-## Run the notebooks
+These are **historical validation results** reconstructed from 68 confusion matrices. The full-data run used 8,109 validation images versus 8,127 for the other runs. Training volume, initialization and batch size also varied. The comparison cannot isolate the effect of pretraining.
 
-1. Open a notebook in `notebooks/` in **Google Colab**.
-2. Turn on a **GPU**.
-3. Run the cells from top to bottom. The notebook will ask to connect Google Drive and will download the images.
-4. Check the data paths and the save location before training starts.
+### Rare classes
 
-The satellite images are not in this repo. The notebooks download them from Google Drive and save checkpoints to `/content/drive/MyDrive/`. You need access to those Drive files to train.
+Six labels occur in fewer than 1% of all images each. For selective logging, the baseline detected 4 of 67 positive images and the full-data model detected 33 of 69. Both missed every slash-and-burn example.
 
-Colab already has most of the libraries. Anything else is listed in [`requirements.txt`](requirements.txt).
+![Per-label F1 for the baseline and full-data pretrained run across all six rare classes](results/rare.svg)
 
-## Make the charts on your computer
+**Correction to the original report.** The reported 0.801 F1 belongs to agriculture. Primary forest scored 0.979, compared with 0.961 for predicting primary forest on every validation image. [Calculation and source figures](docs/RESEARCH_AUDIT.md)
 
-From the project folder:
+## Method
+
+- **Model** — ResNet18 with 17 sigmoid outputs, binary cross-entropy loss and Adam. The transfer learning configurations fine-tune ImageNet weights.
+- **Experiments** — The baseline, augmentation and pretrained subset configurations use one third of the training pool. The fourth uses the full pool. Augmentation applies flips, rotations, affine transforms and color changes to training images.
+- **Decision thresholds** — The notebooks search 100 cutoffs per label to optimize sample-averaged F2, which prioritizes recall. The archived evidence cannot establish a separate gain from tuning.
+
+## Reproduce the results
+
+Run from the repository root with Python 3.11+ and the standard library. No images, model weights or training are needed.
 
 ```bash
-python -m pip install -r requirements.txt
-python analysis/plot_results.py
+python3 scripts/recompute_metrics.py
+python3 -m unittest discover -s tests -p 'test_metrics.py'
 ```
 
-This writes:
+The script reads [transcribed confusion counts](data/confusion_counts.csv) and [dataset labels](data/train_v2.csv), then rebuilds the [summary](results/summary.csv), [per-class metrics](results/per_class.csv) and both charts. The [research audit](docs/RESEARCH_AUDIT.md) documents the calculations, original figures and limitations.
 
-- `results/model_comparison.png`
-- `results/confusion_shares.png`
+The [training notebooks](notebooks/) use a new shared validation split for future experiments. See [setup and validation](docs/VALIDATION.md) for instructions and [the archive](archive/) for the original paper, presentation, workbook and notebooks.
 
-## What is in the repo
-
-```text
-notebooks/          Four training notebooks
-analysis/           Chart script
-results/            Score spreadsheet and charts
-requirements.txt    Python libraries
-```
-
-## What this project does not do
-
-The models label what is in a single satellite photo. They do not measure forest loss over time, and they do not decide whether an activity is illegal. Most images are ordinary forest, the photos are only from the Amazon, and the four runs did not all share one validation set.
+The project adapts teaching materials by Indu Panigrahi and Carlos Jimenez, which credit [Vincent Maladière’s ResNet18 notebook](https://www.kaggle.com/code/vincentmaladiere/pytorch-resnet18-0-93). Imagery and labels are credited to Planet and the competition contributors.
